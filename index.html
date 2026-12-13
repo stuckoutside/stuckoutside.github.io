@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://drive.google.com https://*.googleusercontent.com https://i.ytimg.com; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action https:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stuck Outside 🌙</title>
 <meta name="description" content="Life's better outside. Discord, club night photos, vlogs, streams and clip submissions.">
@@ -18,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Inter:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261213d">
-<script src="config.js?v=20261213d"></script>
-<script src="skyline.js?v=20261213d" defer></script>
+<link rel="stylesheet" href="style.css?v=20261213e">
+<script src="config.js?v=20261213e"></script>
+<script src="skyline.js?v=20261213e" defer></script>
 </head>
 <body class="is-intro">
 
@@ -37,7 +39,7 @@
   <div class="vf-hud vf-br js-tc" aria-hidden="true">00:00:00:00</div>
   <div class="vf-focus" aria-hidden="true"></div>
   <div class="vf-center">
-    <div class="vf-mark"><img src="assets/logo-white.webp?v=20261213d" alt="Stuck Outside" width="500" height="611"></div>
+    <div class="vf-mark"><img src="assets/logo-white.webp?v=20261213e" alt="Stuck Outside" width="500" height="611"></div>
     <div class="vf-hint">tap to shoot</div>
   </div>
   <div class="vf-shutter" aria-hidden="true"><span></span></div>
@@ -82,7 +84,7 @@
   </section>
 
   <!-- DISCORD -->
-  <a class="card discord" id="discordCard" target="_blank" rel="noopener">
+  <a class="card discord" id="discordCard" target="_blank" rel="noopener noreferrer">
     <div class="ch">CH.01 · THE SERVER</div>
     <div class="discord-row">
       <svg class="ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>
@@ -95,7 +97,7 @@
   </a>
 
   <!-- SEND A CLIP -->
-  <a class="card clip" id="clipCard" target="_blank" rel="noopener">
+  <a class="card clip" id="clipCard" target="_blank" rel="noopener noreferrer">
     <div class="ch">CH.02 · SUBMIT</div>
     <div class="clip-row">
       <div class="clip-cam" aria-hidden="true"><span class="rec-dot"></span></div>
@@ -142,7 +144,7 @@
       <h2>The store</h2>
     </div>
     <div class="merch" id="merchList"></div>
-    <a class="btn btn-solid wide" id="storeBtn" target="_blank" rel="noopener">Shop everything <span aria-hidden="true">→</span></a>
+    <a class="btn btn-solid wide" id="storeBtn" target="_blank" rel="noopener noreferrer">Shop everything <span aria-hidden="true">→</span></a>
   </section>
 
   <!-- SIGNUP (off until config.show.signup = true) -->
@@ -169,7 +171,7 @@
         <li><span>DURING</span> flash photos, short-form clips</li>
         <li><span>AFTER</span> recap video, photo dump, collab posts</li>
       </ul>
-      <a class="btn" id="contactBtn" target="_blank" rel="noopener">Get in touch <span aria-hidden="true">→</span></a>
+      <a class="btn" id="contactBtn" target="_blank" rel="noopener noreferrer">Get in touch <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -191,6 +193,6 @@
   <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 13H6L5 8zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
 </svg>
 
-<script src="script.js?v=20261213d"></script>
+<script src="script.js?v=20261213e"></script>
 </body>
 </html>

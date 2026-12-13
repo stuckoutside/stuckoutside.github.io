@@ -55,7 +55,7 @@
       '<div class="night-cap"><div><div class="night-venue">' + esc(n.venue) + '</div><div class="night-city">' + esc(n.city) + "</div></div>" +
       '<div class="night-go">' + (n.link ? "PICS →" : "developing…") + "</div></div>";
     return n.link
-      ? '<a class="night reveal" href="' + esc(n.link) + '" target="_blank" rel="noopener">' + inner + "</a>"
+      ? '<a class="night reveal" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">' + inner + "</a>"
       : '<div class="night soon reveal">' + inner + "</div>";
   }).join("");
   if (!nights.length) $("#photos").hidden = true;
@@ -72,9 +72,11 @@
     box.setAttribute("role", "button");
     box.setAttribute("tabindex", "0");
     box.setAttribute("aria-label", "Play the latest vlog");
-    box.innerHTML = '<img loading="lazy" onerror="this.remove()" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="">' +
+    box.innerHTML = '<img loading="lazy" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="">' +
       '<div class="play"><span></span></div><div class="vhs">▶ PLAY</div>' +
       '<div class="vt">' + esc(C.latestVlog.title || "") + "</div>";
+    var thumb = box.querySelector("img");
+    if (thumb) thumb.addEventListener("error", function () { thumb.remove(); });
     var play = function () {
       box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1" title="Latest vlog" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
       box.removeAttribute("role"); box.style.cursor = "default";
@@ -83,7 +85,7 @@
     box.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
     if (L.youtube) {
       var more = document.createElement("a");
-      more.className = "btn wide"; more.href = L.youtube; more.target = "_blank"; more.rel = "noopener";
+      more.className = "btn wide"; more.href = L.youtube; more.target = "_blank"; more.rel = "noopener noreferrer";
       more.innerHTML = 'All vlogs on YouTube <span aria-hidden="true">→</span>';
       $("#vlog").appendChild(more);
     }
@@ -105,12 +107,12 @@
         esc([e.time, e.place].filter(Boolean).join(" · ")) + "</div></div>" +
         (link ? '<div class="event-go" aria-hidden="true">→</div>' : "");
       return link
-        ? '<a class="event reveal" href="' + esc(link) + '" target="_blank" rel="noopener">' + inner + "</a>"
+        ? '<a class="event reveal" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + inner + "</a>"
         : '<div class="event reveal">' + inner + "</div>";
     }).join("");
   } else {
     $("#eventList").innerHTML = '<div class="empty reveal"><p>Nothing on the calendar yet. Dates for nights and Stream Stage sessions drop in the <a href="' +
-      esc(L.discord) + '" target="_blank" rel="noopener">Discord</a> first.</p></div>';
+      esc(L.discord) + '" target="_blank" rel="noopener noreferrer">Discord</a> first.</p></div>';
   }
 
   /* ---------- merch (switch: show.merch) ---------- */
@@ -119,7 +121,7 @@
     $("#merch").hidden = false;
     $("#storeBtn").href = L.store || "#";
     $("#merchList").innerHTML = (C.merch || []).map(function (m) {
-      return '<a class="merch-item reveal" href="' + esc(m.link || L.store) + '" target="_blank" rel="noopener">' +
+      return '<a class="merch-item reveal" href="' + esc(m.link || L.store) + '" target="_blank" rel="noopener noreferrer">' +
         (m.image ? '<img loading="lazy" src="' + esc(m.image) + '" alt="' + esc(m.name) + '">' : "") +
         "<div><span>" + esc(m.name) + "</span><span>" + esc(m.price) + "</span></div></a>";
     }).join("");
@@ -148,7 +150,7 @@
     ["bag", show.merch ? L.store : "", "Store"],
   ];
   $("#socials").innerHTML = soc.filter(function (s) { return s[1]; }).map(function (s) {
-    return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[2] + '"><svg aria-hidden="true"><use href="#i-' + s[0] + '"/></svg></a>';
+    return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + s[2] + '"><svg aria-hidden="true"><use href="#i-' + s[0] + '"/></svg></a>';
   }).join("");
 
   /* ---------- clocks / stamps ---------- */
@@ -183,7 +185,7 @@
   /* ---------- intro: tap the shutter ---------- */
   var intro = $("#intro");
   // one real camera shutter: Nikon F4 (CC0, see assets/sounds/CREDITS.txt)
-  var SHUTTER = "assets/sounds/nikonf4.wav?v=20261213d", shutterBuf = null, shutterEl = null;
+  var SHUTTER = "assets/sounds/nikonf4.wav?v=20261213e", shutterBuf = null, shutterEl = null;
   try { fetch(SHUTTER).then(function (r) { return r.arrayBuffer(); }).then(function (b) { shutterBuf = b; }); } catch (e) {}
   try { shutterEl = new Audio(SHUTTER); shutterEl.preload = "auto"; } catch (e) {}
   function shutterSound() {
