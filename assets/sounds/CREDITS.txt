@@ -1,0 +1,8 @@
+Camera shutter sounds, all CC0 1.0 (public domain) from Freesound. Trimmed to one shutter, mono 22 kHz.
+
+nikonf4.wav     "nikonf4.aif" by Heigh-hoo      https://freesound.org/people/Heigh-hoo/sounds/16071/
+dslr-click.wav  "DSLR Camera Click" by akonze    https://freesound.org/people/akonze/sounds/157812/
+canon350d.wav   "350d shutter.wav" by xef6      https://freesound.org/people/xef6/sounds/61059/
+shutter-rp.wav  "Camera Shutter" by roachpowder https://freesound.org/people/roachpowder/sounds/170229/
+
+License: https://creativecommons.org/publicdomain/zero/1.0/
