@@ -185,7 +185,7 @@
   /* ---------- intro: tap the shutter ---------- */
   var intro = $("#intro");
   // one real camera shutter: Nikon F4 (CC0, see assets/sounds/CREDITS.txt)
-  var SHUTTER = "assets/sounds/nikonf4.wav?v=20261213f", shutterBuf = null, shutterEl = null;
+  var SHUTTER = "assets/sounds/nikonf4.wav?v=20261213g", shutterBuf = null, shutterEl = null;
   try { fetch(SHUTTER).then(function (r) { return r.arrayBuffer(); }).then(function (b) { shutterBuf = b; }); } catch (e) {}
   try { shutterEl = new Audio(SHUTTER); shutterEl.preload = "auto"; } catch (e) {}
   function shutterSound() {
