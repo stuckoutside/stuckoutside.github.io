@@ -9,7 +9,7 @@ window.SO = {
   /* ---------- BRAND ---------- */
   // Logo: when it's ready, drop the file in /assets (e.g. assets/logo.png)
   // and put the path here. Leave as "" to show the text wordmark.
-  logo: "assets/logo-white.webp?v=20261213e",
+  logo: "assets/logo-white.webp?v=20261213f",
   name: "STUCK OUTSIDE",
   tagline: "Life's better outside 🌙",
   subline: "",
@@ -50,9 +50,9 @@ window.SO = {
      cover: a Drive photo link / ID (or a path in assets/nights/)
      link:  the night's Drive folder link (shared "Anyone with the link") */
   nights: [
-    { date: "2026-12-04", venue: "180 Pine", city: "Friday, Dec 4",  cover: "1u6IYfyLzhNzuAvI0SX_mtqFNDqZkLed7", link: "https://drive.google.com/drive/folders/1YmkQuySj-1uttL10M4TT6v0aIQ9nlCVs" },
-    { date: "2026-11-27", venue: "180 Pine", city: "Friday, Nov 27", cover: "1f-CE3gk2Fjyik6di6MZ8JLJtdJBpFjlY", link: "https://drive.google.com/drive/folders/19zQPP5_Vsialew4fp52xcRBYPZ6-7-Qh" },
-    { date: "2026-11-13", venue: "180 Pine", city: "Friday, Nov 13", cover: "1icO4Y-m2Kmp9-nmlI7FoC1kCIdRLL3Ma", link: "https://drive.google.com/drive/folders/1ns_F7qD47XjV5gHoYGyt_FrLH4xb6WMg" },
+    { date: "2026-12-04", venue: "180 Pine", city: "Friday, Dec 4", cover: "1u6IYfyLzhNzuAvI0SX_mtqFNDqZkLed7", link: "https://drive.google.com/drive/folders/1YmkQuySj-1uttL10M4TT6v0aIQ9nlCVs" },
+    { date: "2026-10-29", venue: "Club Live PVD", city: "Halloween, Oct 29", cover: "1Fl-VYNQOvvxVvON3cd_3ZJMj_MV1IAPc", link: "https://drive.google.com/drive/folders/19NkiETbi4516q2iVNFla836niKp1VK3O" },
+    { date: "2026-10-16", venue: "Hell's Savior", city: "Friday, Oct 16", cover: "1ohJjkObLe7YtCI88aHT5DZbJ8-nK0Kmm", link: "https://drive.google.com/drive/folders/1fB0sOiqVrV9U0EMsywHHoh4Lrdd0u5dX" },
   ],
 
   /* ---------- UPCOMING EVENTS & STREAMS ----------
