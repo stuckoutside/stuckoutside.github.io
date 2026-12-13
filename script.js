@@ -182,24 +182,23 @@
 
   /* ---------- intro: tap the shutter ---------- */
   var intro = $("#intro");
-  // one crisp camera shutter click, nothing else
+  // one real camera shutter: Nikon F4 (CC0, see assets/sounds/CREDITS.txt)
+  var SHUTTER = "assets/sounds/nikonf4.wav?v=20261213d", shutterBuf = null, shutterEl = null;
+  try { fetch(SHUTTER).then(function (r) { return r.arrayBuffer(); }).then(function (b) { shutterBuf = b; }); } catch (e) {}
+  try { shutterEl = new Audio(SHUTTER); shutterEl.preload = "auto"; } catch (e) {}
   function shutterSound() {
     try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      var ctx = new AC(), sr = ctx.sampleRate, len = Math.floor(sr * 0.05);
-      var buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) {
-        var t = i / sr;
-        d[i] = (Math.random() * 2 - 1) * Math.exp(-t / 0.007) * (t < 0.0008 ? t / 0.0008 : 1);
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && shutterBuf) {
+        var ctx = new AC();
+        if (ctx.resume) ctx.resume();
+        ctx.decodeAudioData(shutterBuf.slice(0), function (buf) {
+          var src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(0);
+          setTimeout(function () { try { ctx.close(); } catch (e) {} }, 1200);
+        });
+        return;
       }
-      var src = ctx.createBufferSource(); src.buffer = buf;
-      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1400;
-      var pk = ctx.createBiquadFilter(); pk.type = "peaking"; pk.frequency.value = 3800; pk.Q.value = 1.2; pk.gain.value = 6;
-      var g = ctx.createGain(); g.gain.value = 0.8;
-      src.connect(hp); hp.connect(pk); pk.connect(g); g.connect(ctx.destination);
-      if (ctx.resume) ctx.resume();
-      src.start(ctx.currentTime);
-      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 400);
+      if (shutterEl) { shutterEl.currentTime = 0; shutterEl.play(); }
     } catch (e) {}
   }
   function enter(silent) {
