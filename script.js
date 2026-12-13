@@ -182,18 +182,24 @@
 
   /* ---------- intro: tap the shutter ---------- */
   var intro = $("#intro");
+  // one crisp camera shutter click, nothing else
   function shutterSound() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      var ctx = new AC(), len = ctx.sampleRate * 0.09;
-      var buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-      [0, 0.07].forEach(function (at, k) {
-        var src = ctx.createBufferSource(); src.buffer = buf;
-        var f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = k ? 2400 : 1500;
-        var g = ctx.createGain(); g.gain.value = k ? 0.35 : 0.6;
-        src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(ctx.currentTime + at);
-      });
+      var ctx = new AC(), sr = ctx.sampleRate, len = Math.floor(sr * 0.05);
+      var buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        var t = i / sr;
+        d[i] = (Math.random() * 2 - 1) * Math.exp(-t / 0.007) * (t < 0.0008 ? t / 0.0008 : 1);
+      }
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1400;
+      var pk = ctx.createBiquadFilter(); pk.type = "peaking"; pk.frequency.value = 3800; pk.Q.value = 1.2; pk.gain.value = 6;
+      var g = ctx.createGain(); g.gain.value = 0.8;
+      src.connect(hp); hp.connect(pk); pk.connect(g); g.connect(ctx.destination);
+      if (ctx.resume) ctx.resume();
+      src.start(ctx.currentTime);
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 400);
     } catch (e) {}
   }
   function enter(silent) {
@@ -210,7 +216,7 @@
       document.body.classList.remove("is-intro");
       startReveal();
       setTimeout(function () { clearInterval(tcTimer); setInterval(tick, 1000); }, 800);
-    }, silent ? 0 : 90);
+    }, silent ? 0 : 70);
   }
   var seen = false;
   try { seen = sessionStorage.getItem("so-entered") === "1"; } catch (e) {}

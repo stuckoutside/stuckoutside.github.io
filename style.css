@@ -485,3 +485,11 @@ h2,.discord h2{font-size:var(--title-size);line-height:1.05;letter-spacing:.015e
 .socials{gap:16px;margin-top:32px}
 .socials a{width:52px;height:52px}
 .sub:empty{display:none}
+
+/* ===== INTRO: one clean camera flash ===== */
+/* the flash snaps to full white, the viewfinder disappears under it, then the flash fades off the page */
+.vf.gone{transition:none}
+#flash.pop{animation:flashpop .9s cubic-bezier(.25,.8,.3,1) forwards}
+@keyframes flashpop{0%{opacity:0}5%{opacity:1}15%{opacity:1}100%{opacity:0}}
+#page{transition:filter .9s ease-out, transform .9s ease-out}
+body.is-intro #page{filter:brightness(1.6) saturate(.6) blur(2px);transform:scale(1.015)}
