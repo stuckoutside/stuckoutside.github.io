@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stuck Outside 🌙</title>
+<meta name="description" content="Life's better outside. Discord, club night photos, vlogs, streams and clip submissions.">
+<meta name="theme-color" content="#07061a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STUCK OUTSIDE">
+<meta property="og:description" content="Life's better outside 🌙">
+<meta property="og:image" content="https://stuckoutside.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stuckoutside.github.io/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Inter:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261213b">
+<script src="config.js?v=20261213b"></script>
+<script src="skyline.js?v=20261213b" defer></script>
+</head>
+<body class="is-intro">
+
+<!-- ============ INTRO: CAMCORDER VIEWFINDER ============ -->
+<div id="intro" class="vf" role="button" tabindex="0" aria-label="Tap to enter Stuck Outside">
+  <div class="vf-photo" aria-hidden="true"></div>
+  <div class="vf-scene" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vf-frame" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  <div class="vf-hud vf-tl" aria-hidden="true"><span class="rec-dot"></span> REC</div>
+  <div class="vf-hud vf-tr" aria-hidden="true">
+    <span class="batt"><span></span></span>
+  </div>
+  <div class="vf-hud vf-bl" aria-hidden="true"><span class="js-date"></span><br><span class="js-clock"></span></div>
+  <div class="vf-hud vf-br js-tc" aria-hidden="true">00:00:00:00</div>
+  <div class="vf-focus" aria-hidden="true"></div>
+  <div class="vf-center">
+    <div class="vf-mark"><img src="assets/logo-white.webp?v=20261213b" alt="Stuck Outside" width="500" height="611"></div>
+    <div class="vf-hint">tap to shoot</div>
+  </div>
+  <div class="vf-shutter" aria-hidden="true"><span></span></div>
+</div>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- ============ THE WORLD: Providence at night ============ -->
+<div class="world" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="clouds"></div>
+  <div class="glow"></div>
+  <!-- skyline.js draws Providence here -->
+  <div class="fog"></div>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<!-- persistent camcorder HUD -->
+<div class="hud" aria-hidden="true">
+  <span><span class="rec-dot"></span> REC</span>
+  <span class="js-stamp"></span>
+</div>
+
+<!-- ============ PAGE ============ -->
+<main id="page">
+
+  <header class="top">
+    <div class="top-bg" aria-hidden="true"></div>
+    <div class="brand" id="brand"></div>
+    <p class="tag" id="tagline"></p>
+    <p class="sub" id="subline"></p>
+    <p class="stuck">currently stuck in: <span id="stuckIn"></span></p>
+  </header>
+
+  <!-- CAMERA ROLL -->
+  <section class="roll" id="roll" hidden aria-label="Camera roll">
+    <div class="roll-strip" id="rollStrip"></div>
+  </section>
+
+  <!-- DISCORD -->
+  <a class="card discord" id="discordCard" target="_blank" rel="noopener">
+    <div class="ch">CH.01 · THE SERVER</div>
+    <div class="discord-row">
+      <svg class="ic-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>
+      <div>
+        <h2>Join the Discord</h2>
+        <p>Streams, photo drops, rate my fit, events, and first look at everything.</p>
+      </div>
+    </div>
+    <span class="btn btn-solid">Pull up <span aria-hidden="true">→</span></span>
+  </a>
+
+  <!-- SEND A CLIP -->
+  <a class="card clip" id="clipCard" target="_blank" rel="noopener">
+    <div class="ch">CH.02 · SUBMIT</div>
+    <div class="clip-row">
+      <div class="clip-cam" aria-hidden="true"><span class="rec-dot"></span></div>
+      <div>
+        <h2>Send us your clip</h2>
+        <p>Caught something crazy on a night out? Send it in. Get posted, get credited 📹</p>
+      </div>
+    </div>
+    <span class="btn">Upload a clip <span aria-hidden="true">↑</span></span>
+  </a>
+
+  <!-- PHOTOS -->
+  <section class="sec" id="photos">
+    <div class="sec-head">
+      <div class="ch">CH.03 · DEVELOPED</div>
+      <h2>Club night photos</h2>
+      <p>Find your night, grab your pics. Free to download. Tag us when you post 📸</p>
+    </div>
+    <div class="nights" id="nights"></div>
+  </section>
+
+  <!-- VLOG -->
+  <section class="sec" id="vlog" hidden>
+    <div class="sec-head">
+      <div class="ch">CH.04 · PLAYBACK</div>
+      <h2>Latest vlog</h2>
+    </div>
+    <div class="vlog" id="vlogBox"></div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="sec" id="events">
+    <div class="sec-head">
+      <div class="ch">CH.05 · SCHEDULE</div>
+      <h2>Upcoming nights &amp; streams</h2>
+    </div>
+    <div class="events" id="eventList"></div>
+  </section>
+
+  <!-- MERCH (off until config.show.merch = true) -->
+  <section class="sec" id="merch" hidden>
+    <div class="sec-head">
+      <div class="ch">CH.06 · MERCH</div>
+      <h2>The store</h2>
+    </div>
+    <div class="merch" id="merchList"></div>
+    <a class="btn btn-solid wide" id="storeBtn" target="_blank" rel="noopener">Shop everything <span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- SIGNUP (off until config.show.signup = true) -->
+  <section class="sec" id="signup" hidden>
+    <div class="card">
+      <div class="ch">CH.07 · ON THE LIST</div>
+      <h2>Be first to know</h2>
+      <p>Drops, events and photo releases. Nothing else.</p>
+      <form class="signup" id="signupForm" method="POST" target="_blank">
+        <input type="email" name="email" required placeholder="your email" autocomplete="email" aria-label="Email">
+        <button class="btn btn-solid" type="submit">I'm in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- WORK WITH US -->
+  <section class="sec" id="work">
+    <div class="card work">
+      <div class="ch">CH.08 · BOOKINGS</div>
+      <h2>Work with us</h2>
+      <p>Promoters, venues, brands, DJs. We bring the promo, the photos, the recap video and the audience.</p>
+      <ul class="pkg">
+        <li><span>BEFORE</span> promo posts, stories, flyer design</li>
+        <li><span>DURING</span> flash photos, short-form clips</li>
+        <li><span>AFTER</span> recap video, photo dump, collab posts</li>
+      </ul>
+      <a class="btn" id="contactBtn" target="_blank" rel="noopener">Get in touch <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <nav class="socials" id="socials" aria-label="Socials"></nav>
+
+  <footer class="foot">
+    <p class="foot-tag">Life's better outside 🌙</p>
+    <p class="foot-small">@stuckoutsidee · <span class="js-year"></span></p>
+  </footer>
+</main>
+
+<!-- ============ ICONS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.890 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.870.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.690-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 13H6L5 8zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+</svg>
+
+<script src="script.js?v=20261213b"></script>
+</body>
+</html>
